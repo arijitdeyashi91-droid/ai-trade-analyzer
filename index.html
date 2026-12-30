@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#0b1220">
+  <title>AI Trade Analyzer — Multi Market</title>
+  <link rel="stylesheet" href="./src/style.css">
+</head>
+<body>
+<main class="wrap">
+  <header>
+    <div><p class="eyebrow">MULTI-MARKET • PRICE ACTION</p><h1>AI Trade Analyzer</h1><p class="sub">Smart confluence analysis workspace</p></div>
+    <span class="badge" id="connectionBadge">CONNECTING</span>
+  </header>
+
+  <section class="panel controls">
+    <div class="field"><label for="market">Market</label>
+      <select id="market">
+        <optgroup label="Metals"><option value="XAUUSD">Gold — XAUUSD</option><option value="XAGUSD">Silver — XAGUSD</option></optgroup>
+        <optgroup label="Forex"><option value="EURUSD">EUR/USD</option><option value="GBPUSD">GBP/USD</option><option value="USDJPY">USD/JPY</option></optgroup>
+        <optgroup label="Crypto"><option value="BTCUSDT">Bitcoin — BTC/USDT</option><option value="ETHUSDT">Ethereum — ETH/USDT</option></optgroup>
+        <optgroup label="Indices"><option value="NAS100">NASDAQ 100 — NAS100</option><option value="US30">Dow Jones — US30</option></optgroup>
+      </select>
+    </div>
+    <div class="field"><label for="timeframe">Timeframe</label><select id="timeframe"><option value="1m">1 Minute</option><option value="5m" selected>5 Minutes</option><option value="15m">15 Minutes</option></select></div>
+    <button id="loadLive">Load live candles &amp; analyze</button>
+    <p id="status" class="muted status" aria-live="polite">Ready. Choose a market and load data.</p>
+  </section>
+
+  <section class="panel price-panel">
+    <div><p class="muted label-top">SELECTED MARKET PRICE</p><h2 id="marketName">Gold — XAUUSD</h2><div class="headline" id="price">—</div><p id="marketStatus" class="muted">Waiting for price data…</p></div>
+    <span class="badge" id="dataBadge">NO DATA</span>
+  </section>
+
+  <section class="panel">
+    <div class="row"><h2>Analysis result</h2><span id="bias" class="badge neutral">WAITING</span></div>
+    <div id="headline" class="headline">No analysis yet</div>
+    <div id="score" class="score">Confluence: —</div>
+    <div id="checks" class="checks"></div>
+    <div class="grid">
+      <div><label>Entry reference</label><strong id="entry">—</strong></div>
+      <div><label>Stop loss idea</label><strong id="sl">—</strong></div>
+      <div><label>Target idea (1:2)</label><strong id="tp">—</strong></div>
+      <div><label>EMA 200</label><strong id="ema">—</strong></div>
+    </div>
+    <p class="muted small" id="explain">Rule-based educational analysis only. Signals are not guaranteed.</p>
+  </section>
+
+  <section class="panel">
+    <div class="row"><h2>Market candles</h2><span class="muted small">Closed candles only</span></div>
+    <textarea id="candles" readonly spellcheck="false" placeholder="Live OHLC candle data will appear here"></textarea>
+  </section>
+  <footer>Educational purposes only • No financial advice • No automated trading</footer>
+</main>
+<script src="./src/analyzer.js"></script>
+<script src="./src/app.js"></script>
+</body>
+</html>
