@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>AI Trade Analyzer</title><link rel="stylesheet" href="./src/style.css">
+</head>
+<body>
+  <main class="wrap">
+    <header><div><p class="eyebrow">PRICE ACTION • XAUUSD</p><h1>AI Trade Analyzer</h1><p class="sub">Confluence-based market analysis workspace</p></div><span class="badge">5 MIN • DEMO</span></header>
+    <section class="panel notice"><b>Prototype:</b> This version analyzes candle data you paste below. It does not yet receive live broker/TradingView candles and does not place trades.</section>
+    <section class="panel">
+      <div class="row"><h2>Candle data</h2><span class="muted">CSV: time,open,high,low,close</span></div>
+      <textarea id="candles" spellcheck="false" placeholder="2026-12-31 09:00,2620.1,2622.0,2619.5,2621.4&#10;2026-12-31 09:05,2621.4,2623.2,2620.8,2622.7"></textarea>
+      <div class="actions"><button id="sample" class="secondary">Load sample data</button><button id="analyze">Analyze market</button></div>
+      <p id="status" class="muted" aria-live="polite">Paste at least 30 candles for a more useful analysis.</p>
+    </section>
+    <section class="panel">
+      <div class="row"><h2>Analysis result</h2><span id="bias" class="badge neutral">WAITING</span></div>
+      <div id="headline" class="headline">No analysis yet</div>
+      <div id="score" class="score">Confluence: —</div>
+      <div id="checks" class="checks"></div>
+      <div class="grid">
+        <div><label>Entry zone</label><strong id="entry">—</strong></div>
+        <div><label>Stop loss idea</label><strong id="sl">—</strong></div>
+        <div><label>Target idea</label><strong id="tp">—</strong></div>
+        <div><label>EMA 200</label><strong id="ema">—</strong></div>
+      </div>
+      <p class="muted small" id="explain">Signals are rule-based observations, not guaranteed outcomes. Confirm manually before any trade.</p>
+    </section>
+    <footer>Educational tool only • No financial advice • No automated execution</footer>
+  </main>
+  <script src="./src/analyzer.js"></script>
+</body></html>
